@@ -30,9 +30,24 @@ class TaskListScreen extends StatelessWidget {
         onPressed: () async {
           final draft = await context.push<TaskDraft>('/new');
           if (!context.mounted || draft == null) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Formulario válido: ${draft.title}')),
-          );
+
+          try {
+            await context.read<TasksViewModel>().createTask(
+              draft.title,
+              draft.description,
+              draft.priority,
+            );
+            if (context.mounted) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(const SnackBar(content: Text('Tarea creada')));
+            }
+          } catch (_) {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('No se pudo crear la tarea')),
+              );
+            }
+          }
         },
         icon: const Icon(Icons.add),
         label: const Text('Nueva tarea'),
@@ -42,7 +57,16 @@ class TaskListScreen extends StatelessWidget {
 
   Widget _buildBody(BuildContext context, TasksViewModel viewModel) {
     if (viewModel.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 12),
+            Text('Cargando tus entregas...'),
+          ],
+        ),
+      );
     }
     if (viewModel.errorMessage != null) {
       return Center(
@@ -53,7 +77,7 @@ class TaskListScreen extends StatelessWidget {
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () => context.read<TasksViewModel>().loadTasks(),
-              child: const Text('Reintentar'),
+              child: const Text('Intentar de nuevo'),
             ),
           ],
         ),
@@ -64,11 +88,11 @@ class TaskListScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Todavía no hay tareas para mostrar.'),
+            const Text('Aún no tienes entregas registradas.'),
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () => context.read<TasksViewModel>().loadTasks(),
-              child: const Text('Actualizar'),
+              child: const Text('Volver a consultar'),
             ),
           ],
         ),
