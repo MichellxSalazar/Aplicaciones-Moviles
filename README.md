@@ -83,3 +83,10 @@ La pantalla "Mis tareas" distingue cuatro situaciones. `TasksViewModel` guarda e
 **Diferencia entre vacío y error:** una lista vacía es una respuesta válida del servidor. Un error significa que no se sabe qué tareas hay. Por eso el vacío ofrece **Volver a consultar** y el error ofrece **Intentar de nuevo**.
 
 **Actualizar:** el botón de la barra superior y el gesto de deslizar hacia abajo (RefreshIndicator) vuelven a consultar el servidor. Una tarea marcada como completada puede volver a su valor original, porque el cambio es solo local.
+
+## Preferencias del usuario
+
+- **Qué se guarda:** solo el nombre que se muestra en el título de la lista. Si todavía no hay un nombre guardado, se usa "Estudiante".
+- **Dónde se cambia:** el ícono de engranaje de la lista abre **Configuración**. Ahí se escribe el nombre y se pulsa **Guardar**. Al volver, el título se actualiza sin reiniciar la app.
+- **Cómo se guarda:** `UserPreferences` usa `SharedPreferencesAsync` con la clave `user_name`. El valor se conserva al cerrar y volver a abrir la app (lo comprobé en el emulador Android).
+- **Es una preferencia local, no una sesión autenticada.** TaskFlow no tiene inicio de sesión ni tokens, y JSONPlaceholder no exige autenticación. No se guardan contraseñas ni datos sensibles.
