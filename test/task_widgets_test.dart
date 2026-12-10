@@ -27,7 +27,7 @@ void main() {
     await tester.tap(find.text('Guardar'));
     await tester.pump();
 
-    expect(find.text('Escribe un título.'), findsOneWidget);
+    expect(find.text('Ponle un nombre a tu entrega.'), findsOneWidget);
   });
 
   testWidgets('lista muestra estado vacío', (tester) async {

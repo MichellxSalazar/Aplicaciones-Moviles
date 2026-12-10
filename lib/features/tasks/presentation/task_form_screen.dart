@@ -58,8 +58,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
               decoration: const InputDecoration(labelText: 'Título'),
               validator: (value) {
                 final title = value?.trim() ?? '';
-                if (title.isEmpty) return 'Escribe un título.';
-                if (title.length < 3) return 'Usa al menos 3 caracteres.';
+                if (title.isEmpty) return 'Ponle un nombre a tu entrega.';
+                if (title.length < 3) {
+                  return 'El nombre de la entrega necesita al menos 3 caracteres.';
+                }
                 return null;
               },
             ),
