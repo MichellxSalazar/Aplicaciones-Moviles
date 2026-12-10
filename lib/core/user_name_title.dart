@@ -3,18 +3,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'user_preferences.dart';
 
-class UserNameTitle extends StatelessWidget {
+class UserNameTitle extends StatefulWidget {
   const UserNameTitle({super.key});
 
   @override
+  State<UserNameTitle> createState() => _UserNameTitleState();
+}
+
+class _UserNameTitleState extends State<UserNameTitle> {
+  @override
+  void initState() {
+    super.initState();
+    UserPreferences(SharedPreferencesAsync()).readName();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final preferences = UserPreferences(SharedPreferencesAsync());
-    return FutureBuilder<String>(
-      future: preferences.readName(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) return const Text('Tareas');
-        return Text('Tareas de ${snapshot.data}');
-      },
+    return ValueListenableBuilder<String>(
+      valueListenable: UserPreferences.currentName,
+      builder: (context, name, _) => Text('Tareas de $name'),
     );
   }
 }
