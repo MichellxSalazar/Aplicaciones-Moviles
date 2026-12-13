@@ -180,14 +180,13 @@ Resultado actual: `flutter analyze` → **No issues found!** y `flutter test` �
 En la consola de `flutter test` aparece "Error inesperado: Exception: boom". Es normal: lo imprime la prueba que provoca un error a propósito.
 
 ## Capturas
-
 | Lista | Detalle |
 |---|---|
-| ![Lista de tareas](docs/capturas/lista.png) | ![Detalle de una tarea](docs/capturas/detalle.png) |
+| ![Lista de tareas](docs/capturas/01-lista.png) | ![Detalle de una tarea](docs/capturas/02-detalle.png) |
 
 | Formulario con validación | Error y reintento |
 |---|---|
-| ![Formulario de nueva tarea](docs/capturas/formulario.png) | ![Estado de error](docs/capturas/error.png) |
+| ![Formulario de nueva tarea](docs/capturas/03-formulario.png) | ![Estado de error](docs/capturas/04-error.png) |
 
 ## Limitaciones conocidas
 
